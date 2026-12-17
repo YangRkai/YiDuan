@@ -24,16 +24,17 @@ test('editing history notes synchronizes the matching draft and cannot overwrite
  node('#notes').value=A.resultRecord().notes;A.saveRecord();
  assert.equal(A.store.load()[0].notes,'B');
 });
-test('a public checkout without a book shows setup instructions instead of broken page readers',()=>{
+test('a public checkout renders the chapter as selectable, escaped text without PDF requests',()=>{
  const node=()=>({textContent:'',value:'',innerHTML:'',addEventListener(){},classList:{add(){},remove(){}}});
- const context={GaodaoCore:require('../dist/core.js'),GaodaoStorage:require('../dist/storage.js'),YiDuanRuntime:{bookReady:false},
+ const context={GaodaoCore:require('../dist/core.js'),GaodaoStorage:require('../dist/storage.js'),YiDuanRuntime:{bookReady:false},YiDuanTranscript:{29:[[221,'问营商：示例 <script>']]},
   localStorage:{getItem:()=>null,setItem(){},removeItem(){}},document:{querySelector:node,querySelectorAll:()=>[],addEventListener(){}},
   setTimeout(){},clearTimeout(){},window:{addEventListener(){}}};
  vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/book.js'),'utf8'),context);
- const source=fs.readFileSync(path.join(__dirname,'../dist/app.js'),'utf8').replace("window.addEventListener('hashchange',route);route();",'globalThis.reader=pdfPanel;');
+ const source=fs.readFileSync(path.join(__dirname,'../dist/app.js'),'utf8').replace("window.addEventListener('hashchange',route);route();",'globalThis.reader=transcriptPanel;');
  vm.runInContext(source,context);
- const html=context.reader(29,'本卦','base');
- assert.ok(html.includes('原书尚未安装'));
+ const html=context.reader(context.GaodaoCore.getHexagram(29),'本卦');
+ assert.ok(html.includes('书内第 221 页'));
+ assert.ok(html.includes('问营商：示例 &lt;script&gt;'));
  assert.ok(!html.includes('<img'));
  assert.ok(!html.includes('pdf/book.pdf#page='));
 });

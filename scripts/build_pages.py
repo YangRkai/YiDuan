@@ -1,4 +1,4 @@
-"""Build the GitHub Pages site from an explicit, book-free asset allowlist."""
+"""Build the GitHub Pages site from an explicit asset allowlist."""
 from pathlib import Path
 import shutil
 
@@ -6,8 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "_site"
 ASSETS = (
     "index.html", "app.js", "book.js", "clipboard.js", "core.js",
-    "icon.svg", "prompt.js", "runtime.js", "storage.js", "style.css",
-)
+    "icon.svg", "prompt.js", "reading.js", "runtime.js", "storage.js", "style.css",
+) + tuple(f"transcript-{start:02d}.js" for start in range(1, 65, 4))
 
 
 def build(output=OUTPUT):

@@ -1,8 +1,8 @@
 # Local book integration / 本机原书接入
 
-The program is MIT-licensed. The commercial source book is not included, not licensed by this project, and must not be added to pull requests, screenshots, CI fixtures, or releases.
+The program is MIT-licensed. The original PDF and scanned images are kept out of Git and releases. The browser shows an OCR transcription of the indexed chapters and retains the printed page numbers. The transcription can contain recognition and reading-order errors. The MIT license does not cover the source book text.
 
-程序采用 MIT 许可证；商业原书不随项目分发，也不属于本项目的许可证。请勿在 PR、公开截图、测试数据或 Release 中加入扫描书页。
+程序采用 MIT 许可证。PDF 和扫描图片留在本机。网页显示对应 64 卦章节的 OCR 转录，保留书内页码；识别和排版顺序可能有误，书文不属于项目的 MIT 授权范围。
 
 ## Supported source / 已支持来源
 
@@ -17,9 +17,9 @@ The program is MIT-licensed. The commercial source book is not included, not lic
 python scripts/install-book.py "/path/to/your/legally-obtained/book.pdf"
 ```
 
-The installer refuses a mismatched scan and refuses to overwrite a different existing PDF. Existing matching copies are reused. Your book remains in `dist/pdf/book.pdf`, which is ignored by Git. The app can start without this file; original-page reading and complete PDF exports need it.
+The installer and Python PDF endpoint are retained for local use with an existing scan. The browser interface uses the bundled transcription and exports a TXT package. Your original PDF remains in the ignored path `dist/pdf/book.pdf`.
 
-安装器拒绝版本不符的扫描本，也不会覆盖已有的其他 PDF；相同原书会复用。文件保存在 Git 忽略的 `dist/pdf/book.pdf`。程序无需原书也能启动；原页阅读和完整资料导出需要此文件。
+本机仍保留原书安装器和 Python PDF 接口。浏览器界面使用内置转录文字，资料可导出为 TXT，无需安装扫描件。原 PDF 保存在 Git 忽略的 `dist/pdf/book.pdf`。
 
 ## Additional editions / 新增版本
 

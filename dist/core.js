@@ -20,6 +20,16 @@ function calculate(counts){
  return {upper,lower,moving,base:hexagram(upper,lower),changed:hexagram(cu,cl),lines,changedLines,lineName:lineName(lines[moving-1],moving)};
 }
 function lineName(yang,index){const type=yang?'九':'六';return index===1?'初'+type:index===6?'上'+type:type+'一二三四五六'[index-1];}
+function electronicCount(random=globalThis.crypto){
+ const byte=new Uint8Array(1);
+ do{random.getRandomValues(byte);}while(byte[0]>=240);
+ return (byte[0]%48)+1;
+}
+function transformations(number){
+ const base=getHexagram(number);
+ return Array.from({length:6},(_,i)=>calculate([base.upper,base.lower,i+1]));
+}
+const ELECTRONIC_ODDS=Object.freeze({base:1/64,lineGivenBase:1/6,baseAndLine:1/(64*6)});
 function validateRecord(r){
  if(!r||typeof r!=='object'||typeof r.id!=='string'||!r.id||r.id.length>100||typeof r.date!=='string'||!/^\d{4}-\d\d-\d\dT/.test(r.date)||!Number.isFinite(Date.parse(r.date)))throw Error('记录编号或时间格式无效');
  if(typeof r.question!=='string'||!r.question.trim()||r.question.length>2000||!['male','female'].includes(r.gender))throw Error('问题或求签者信息无效');
@@ -27,8 +37,10 @@ function validateRecord(r){
  const result=calculate(r.counts);
  let text=null;
  if(r.text!=null){if(typeof r.text!=='object'||Array.isArray(r.text))throw Error('卦文备份格式无效');text={};for(const key of ['edition','source','general','moving']){if(typeof r.text[key]!=='string'||r.text[key].length>150000)throw Error('卦文备份格式无效');text[key]=r.text[key];}}
- return {id:r.id,date:r.date,question:r.question.trim(),gender:r.gender,counts:r.counts.map(parseCount),notes:r.notes||'',result,text};
+ const record={id:r.id,date:r.date,question:r.question.trim(),gender:r.gender,counts:r.counts.map(parseCount),notes:r.notes||'',result,text};
+ if(r.mode==='electronic')record.mode='electronic';
+ return record;
 }
-const api={TRIGRAMS,NAMES,parseCount,remainder,handFor,hexagram,getHexagram,calculate,lineName,validateRecord};
+const api={TRIGRAMS,NAMES,parseCount,remainder,handFor,hexagram,getHexagram,calculate,lineName,electronicCount,transformations,ELECTRONIC_ODDS,validateRecord};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;root.GaodaoCore=api;
 })(globalThis);
