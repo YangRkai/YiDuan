@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="440" viewBox="0 0 1280 440" role="img" aria-label="YiDuan — Physical ritual. Transparent calculation. AI-ready context.">
+<rect width="1280" height="440" rx="24" fill="#f6f3eb"/>
+<path d="M48 56H1232M48 386H1232" stroke="#d9ddd2"/>
+<rect x="64" y="92" width="62" height="62" rx="10" fill="#924d40"/>
+<text x="95" y="136" fill="#fffaf0" text-anchor="middle" font-size="38" font-family="serif">易</text>
+<text x="150" y="140" fill="#30372d" font-family="Georgia,serif" font-size="58" font-weight="bold">YiDuan</text>
+<text x="67" y="210" fill="#30372d" font-size="27" font-family="system-ui,sans-serif">Physical ritual. Transparent calculation.</text>
+<text x="67" y="251" fill="#30372d" font-size="27" font-family="system-ui,sans-serif">AI-ready context.</text>
+<text x="67" y="315" fill="#737d69" font-size="18" font-family="system-ui,sans-serif">49 STICKS  ·  3 INPUTS  ·  1 MOVING LINE  ·  2 HEXAGRAMS</text>
+<g stroke="#66715c" stroke-width="13" stroke-linecap="round">
+<path d="M972 130H1020M1048 130H1096M972 167H1096M972 204H1020M1048 204H1096M972 241H1020M1048 241H1096M972 278H1096"/>
+</g><path d="M972 315H1096" stroke="#924d40" stroke-width="13" stroke-linecap="round"/>
+<circle cx="1138" cy="315" r="7" fill="#924d40"/>
+</svg>

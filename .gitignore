@@ -1,0 +1,23 @@
+tmp/
+__pycache__/
+*.pyc
+dist/pdf/book.pdf
+exports/
+output/
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+.codex/
+.agents/
+# Local implementation notes; not part of the public release.
+docs/design.md
+docs/implementation-plan.md
+docs/原书双卦对读.jpg
