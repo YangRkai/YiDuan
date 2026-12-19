@@ -34,6 +34,7 @@ test('Gui Mei and Kui separate headings, topic bullets, footnotes and illustrati
  assert.ok(first.blocks.some(block=>block.kind==='topic'&&block.label==='问营商'));
  assert.ok(!second.blocks.some(block=>block.label==='问日'));
  assert.ok(second.blocks.some(block=>block.kind==='example'&&block.text.includes('问曰：主公好《易》乎？')));
+ assert.match(asText([second]),/潮花曰：抽生欲卜生命/);
  const [kui]=layout(38);
  assert.ok(kui.blocks.some(block=>block.label==='卦辞'&&block.text==='睽［175］：小事吉。'));
  assert.ok(kui.notes.some(note=>note.label==='原书图注'&&note.text==='金文睽'));
