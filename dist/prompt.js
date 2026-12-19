@@ -12,7 +12,10 @@ function build(record,book,{includePages=false}={}){
  const transcribedChapters=[[r.base,'本卦'],[r.changed,'变卦']].map(([hex,role])=>{
   const pages=transcript?.[hex.number];
   if(!pages)return '';
-  return [`【${role} · 第 ${hex.number} 卦 ${hex.name} · 原书文字】`,...pages.map(([page,text])=>`〔书内第 ${page} 页〕\n${text}`)].join('\n\n');
+  const layout=root.YiDuanChapterLayout;
+  const text=layout?layout.asText(layout.formatChapter(pages,C.transformations(hex.number).map(r=>r.lineName),hex.name.slice(2)))
+   :pages.map(([page,entry])=>`〔书内第 ${page} 页〕\n${entry}`).join('\n\n');
+  return `【${role} · 第 ${hex.number} 卦 ${hex.name} · 原书文字】\n\n${text}`;
  }).filter(Boolean).join('\n\n');
  const bothChapters=!!(transcript?.[r.base.number]&&transcript?.[r.changed.number]);
  const fullReading=!!(library?.entries[r.base.number]?.lines[r.moving]&&library?.entries[r.changed.number]);

@@ -51,6 +51,15 @@
 .transcript-panel { min-width: 0; }
 .transcript-scroll { max-height: 65vh; overflow: auto; scrollbar-gutter: stable; padding-inline-end: .45rem; }
 @media (max-width: 720px) { .transcript-scroll { max-height: 26rem; } }
-.transcript-page { margin-top: 1.3rem; border-top: 1px solid var(--line); padding-top: .8rem; }
-.transcript-page h4 { color: var(--muted); font-size: .75rem; margin-bottom: .6rem; }
-.transcript-page p { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.85; }
+.transcript-section { margin-block: .65rem; border: 1px solid var(--line); border-radius: .5rem; }
+.transcript-section > summary { padding: .75rem .85rem; cursor: pointer; font-weight: 600; }
+.transcript-section.active-line { border-color: var(--red); }
+.transcript-section-body { padding: 0 .85rem .7rem; }
+.transcript-block { margin-block: .65rem; overflow-wrap: anywhere; line-height: 1.8; }
+.transcript-block p { margin: 0; }
+.reading-page { display: block; color: var(--muted); font-size: .68rem; }
+.transcript-statement,.transcript-example,.transcript-topic { border-inline-start: 2px solid var(--line); padding-inline-start: .6rem; }
+.transcript-statement { border-color: var(--red); }
+.transcript-topic strong,.transcript-topic p { display: inline; }
+.transcript-notes { margin-top: .8rem; color: var(--muted); }
+.transcript-notes summary { cursor: pointer; }

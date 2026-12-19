@@ -40,7 +40,7 @@ Finish a cast, select **导出 AI 解读资料包**, then download the TXT file 
 
 ### Source text
 
-The 64 chapters were transcribed with OCR from the 2010 Central Compilation & Translation Press edition of *Takashima Ekidan*, translated by Wang Zhiben and edited by Zeng Ziheng. Printed page numbers are retained. The transcription may contain recognition or layout errors. Kan and Jie also have editorial sample notes.
+The 64 chapters were transcribed with OCR from the 2010 Central Compilation & Translation Press edition of *Takashima Ekidan*, translated by Wang Zhiben and edited by Zeng Ziheng. Each chapter groups its overview, six lines, topic readings, and examples. Footnotes and image captions appear separately. The TXT export uses the same sections and preserves printed page references. The transcription may still contain recognition and punctuation errors. Kan and Jie also have editorial sample notes.
 
 ## How it works
 

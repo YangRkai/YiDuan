@@ -68,12 +68,27 @@ function textPanel(hex,role,moving){
  const lines=moving===undefined?Object.values(entry.lines):[entry.lines[moving]].filter(Boolean);
  return `<section class="card"><div class="card-body">${head}<blockquote>${escape(entry.statement)}</blockquote><p>${escape(entry.overview)}</p>${topicList(entry.topics)}<p class="hint">全卦摘要 · 书内 ${entry.pages} 页</p>${lines.map(line=>`<details class="reading-line" ${moving?'open':''}><summary>${escape(line.statement)}</summary><p>${escape(line.overview)}</p>${topicList(line.topics)}${line.example?`<p><strong>书中占例摘要</strong><br>${escape(line.example)}</p>`:''}<p class="hint">书内 ${line.pages} 页</p></details>`).join('')}${moving&&!lines.length?'<p class="hint">本次动爻的分类占断尚未整理。</p>':''}</div></section>`;
 }
-function transcriptPanel(hex,role){
+function transcriptBlocks(blocks){
+ return blocks.map(({kind,label,text,start,end})=>{
+  const pages=start===end?start:`${start}–${end}`;
+  const page=`<small class="reading-page">书内第 ${pages} 页</small>`;
+  const content=escape(text);
+  const heading=label?`<strong>${escape(label)}${kind==='topic'?'：':''}</strong>`:'';
+  return `<div class="transcript-block transcript-${kind}">${heading}<p>${content}</p>${page}</div>`;
+ }).join('');
+}
+function transcriptPanel(hex,role,moving){
  const pages=globalThis.YiDuanTranscript?.[hex.number];
- return `<section class="card transcript-panel"><div class="card-body"><div class="eyebrow">${role}</div><h3>${hex.symbol} 第 ${hex.number} 卦 · ${hex.name}</h3>${pages?`<div class="transcript-scroll" role="region" aria-label="${hex.name}原书文字" tabindex="0">${pages.map(([number,text])=>`<section class="transcript-page"><h4>书内第 ${number} 页</h4><p>${escape(text)}</p></section>`).join('')}</div>`:'<p class="hint">此卦转录文字暂不可用。</p>'}</div></section>`;
+ const layout=globalThis.YiDuanChapterLayout;
+ const sections=pages&&layout?.formatChapter(pages,C.transformations(hex.number).map(r=>r.lineName),hex.name.slice(2));
+ const reading=sections?.map(({title,position,blocks,notes})=>{
+  const active=moving===position;
+  return `<details class="transcript-section${active?' active-line':''}" ${position===0||active?'open':''}><summary>${escape(title)}${active?' <span class="pill">本次动爻</span>':''}</summary><div class="transcript-section-body">${transcriptBlocks(blocks)}${notes?.length?`<details class="transcript-notes"><summary>原书注释与图注</summary>${transcriptBlocks(notes)}</details>`:''}</div></details>`;
+ }).join('');
+ return `<section class="card transcript-panel"><div class="card-body"><div class="eyebrow">${role}</div><h3>${hex.symbol} 第 ${hex.number} 卦 · ${hex.name}</h3>${reading?`<div class="transcript-scroll" role="region" aria-label="${hex.name}原书文字" tabindex="0">${reading}</div>`:'<p class="hint">此卦转录文字暂不可用。</p>'}</div></section>`;
 }
 function textComparison(result){
- return `<div class="reader-heading"><div><h3>本卦与变卦 · 原书文字</h3><p>${B.edition} · OCR 转录，可能有错字。</p></div></div><div class="pdf-compare">${transcriptPanel(result.base,'本卦')}${transcriptPanel(result.changed,'变卦')}</div>`;
+ return `<div class="reader-heading"><div><h3>本卦与变卦 · 原书文字</h3><p>${B.edition} · OCR 转录，段落保留书内页码。</p></div></div><div class="pdf-compare">${transcriptPanel(result.base,'本卦',result.moving)}${transcriptPanel(result.changed,'变卦')}</div>`;
 }
 function changeTable(number){
  const odds=C.ELECTRONIC_ODDS;

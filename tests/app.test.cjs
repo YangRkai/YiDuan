@@ -30,11 +30,12 @@ test('a public checkout renders the chapter as selectable, escaped text without 
   localStorage:{getItem:()=>null,setItem(){},removeItem(){}},document:{querySelector:node,querySelectorAll:()=>[],addEventListener(){}},
   setTimeout(){},clearTimeout(){},window:{addEventListener(){}}};
  vm.createContext(context);vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/book.js'),'utf8'),context);
+ vm.runInContext(fs.readFileSync(path.join(__dirname,'../dist/chapter-layout.js'),'utf8'),context);
  const source=fs.readFileSync(path.join(__dirname,'../dist/app.js'),'utf8').replace("window.addEventListener('hashchange',route);route();",'globalThis.reader=transcriptPanel;');
  vm.runInContext(source,context);
  const html=context.reader(context.GaodaoCore.getHexagram(29),'本卦');
  assert.ok(html.includes('书内第 221 页'));
- assert.ok(html.includes('问营商：示例 &lt;script&gt;'));
+ assert.ok(html.includes('<strong>问营商：</strong><p>示例 &lt;script&gt;</p>'));
  assert.ok(!html.includes('<img'));
  assert.ok(!html.includes('pdf/book.pdf#page='));
 });
